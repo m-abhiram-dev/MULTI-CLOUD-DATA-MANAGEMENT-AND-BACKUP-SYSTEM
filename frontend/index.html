@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0d12">
+    <title>Multi-Cloud Data &amp; Backup System</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Multi-Cloud Data & Backup System home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7.2 18.2h10.1a4.2 4.2 0 0 0 .4-8.4 6 6 0 0 0-11.4-1.1 4.8 4.8 0 0 0 .9 9.5Z"/><path d="M12 12v7m-2.7-2.4L12 19l2.7-2.4"/></svg>
+          </span>
+          <span class="brand-copy">
+            <strong>Multi-Cloud Data &amp; Backup System</strong>
+            <span>Secure storage. Always within reach.</span>
+          </span>
+        </a>
+        <div class="header-meta"><span class="live-dot"></span> Local storage active</div>
+      </header>
+
+      <main>
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> CLOUD STORAGE CONSOLE</div>
+            <h1>Your files, <span>always protected.</span></h1>
+            <p>Manage your files, verify backups, and recover what matters — all in one place.</p>
+          </div>
+          <div class="environment-pill"><span class="live-dot"></span> LOCAL SIMULATION</div>
+        </section>
+
+        <nav class="tabs" aria-label="Main navigation">
+          <button class="tab active" data-tab="upload" type="button"><span class="tab-icon">↥</span> Upload &amp; Backup</button>
+          <button class="tab" data-tab="files" type="button"><span class="tab-icon">▤</span> File Status &amp; Integrity</button>
+          <button class="tab" data-tab="recovery" type="button"><span class="tab-icon">⟳</span> Data Recovery</button>
+        </nav>
+
+        <section class="panel active" id="panel-upload">
+          <div class="section-title">
+            <div><h2>Upload Files &amp; Trigger Automated Backup</h2><p>Every upload is securely stored and backed up automatically.</p></div>
+            <span class="step-badge"><span>01</span> &nbsp; UPLOAD</span>
+          </div>
+          <div class="upload-card">
+            <input id="file-input" type="file" hidden>
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose a file or drag it here">
+              <span class="upload-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg></span>
+              <h3>Drop your file here</h3>
+              <p>or <button class="text-button" id="browse-button" type="button">browse files</button> from your device</p>
+              <span class="file-limit">Any file type <i></i> Maximum 100 MB</span>
+            </div>
+            <div class="selected-file hidden" id="selected-file">
+              <span class="file-type-icon">FILE</span>
+              <div class="selected-details"><strong id="selected-name"></strong><span id="selected-size"></span></div>
+              <button class="remove-file" id="remove-file" type="button" aria-label="Remove selected file">×</button>
+            </div>
+            <div class="upload-progress hidden" id="upload-progress">
+              <div class="progress-label"><span id="progress-label">Uploading file…</span><span id="progress-value">0%</span></div>
+              <div class="progress-track"><div id="progress-bar"></div></div>
+            </div>
+            <div class="upload-actions">
+              <span class="privacy-note"><span class="lock-icon">⌑</span> Encrypted in transit <i></i> SHA-256 verified</span>
+              <button class="primary-button" id="upload-button" type="button" disabled><span>↥</span> Upload &amp; Backup</button>
+            </div>
+          </div>
+          <div class="info-strip"><span class="info-symbol">i</span><span>Your files are stored locally in this demo. Cloud provider integrations are not connected.</span></div>
+        </section>
+
+        <section class="panel" id="panel-files">
+          <div class="section-title">
+            <div><h2>File Status &amp; Integrity</h2><p>Monitor your stored files and verify every backup.</p></div>
+            <button class="subtle-button refresh-button" type="button"><span>↻</span> Refresh</button>
+          </div>
+          <div class="summary-grid">
+            <article class="summary-card"><span class="summary-label">TOTAL FILES</span><strong id="total-files">—</strong><span class="summary-foot">Files in your storage</span><span class="summary-icon blue">▤</span></article>
+            <article class="summary-card"><span class="summary-label">BACKED UP</span><strong id="backed-up">—</strong><span class="summary-foot">Safely duplicated</span><span class="summary-icon green">✓</span></article>
+            <article class="summary-card"><span class="summary-label">STORAGE USED</span><strong id="storage-used">—</strong><span class="summary-foot">Primary storage</span><span class="summary-icon purple">◫</span></article>
+          </div>
+          <div class="table-card">
+            <div class="table-heading"><div><h3>Managed files</h3><span>Files stored in your local cloud simulation</span></div><span class="record-count" id="record-count">0 FILES</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>FILE NAME</th><th>SIZE</th><th>UPLOADED</th><th>BACKUP STATUS</th><th>STORAGE</th><th>INTEGRITY</th></tr></thead>
+                <tbody id="files-table-body"><tr><td class="empty-state" colspan="6">Loading files…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-recovery">
+          <div class="section-title">
+            <div><h2>Data Recovery</h2><p>Restore a file from its backup or download a copy.</p></div>
+            <span class="step-badge"><span>03</span> &nbsp; RECOVERY</span>
+          </div>
+          <div class="recovery-intro"><span class="recovery-icon">⟳</span><div><strong>Your backups, ready when you need them.</strong><span>Select a file below to restore it to primary storage or download its backup.</span></div></div>
+          <div class="recovery-list" id="recovery-list"><div class="empty-recovery">Loading available backups…</div></div>
+        </section>
+      </main>
+      <footer><span><span class="footer-cloud">☁</span> Multi-Cloud Data &amp; Backup System</span><span>LOCAL SIMULATION <i></i> SHA-256 PROTECTED</span></footer>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
